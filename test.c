@@ -119,7 +119,7 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     if (CH2) {
         switch (task2_class) {
             case TASK_CLASS1:
-                TA0CCR0 += 30000;
+                TA0CCR0 = TAR + 30000;
                 break;
         }
 
@@ -128,7 +128,7 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     else {
         switch (task1_class) {
             case TASK_CLASS2:
-                TA0CCR0 += 15000;
+                TA0CCR0 = TAR + 15000;
                 break;
         }
 
