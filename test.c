@@ -78,10 +78,10 @@ void DCO1MHZ_init(void) {
 
 void timer_init(void) {
 
-    TA0CCR0 = 10000;
+    TA0CCR0 = 20000;
     TA0CCTL0 = CCIE;
 
-    TA0CTL = TACLR | TASSEL_2 | ID_0 | MC_1;
+    TA0CTL = TACLR | TASSEL_2 | ID_0 | MC_2;
 }
 
 void main(void) {
@@ -119,7 +119,7 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     if (CH2) {
         switch (task2_class) {
             case TASK_CLASS1:
-                TA0CCR0 = TAR + 30000;
+                TA0CCR0 = TAR + 60000;
                 break;
         }
 
@@ -128,12 +128,12 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     else {
         switch (task1_class) {
             case TASK_CLASS2:
-                TA0CCR0 = TAR + 15000;
+                TA0CCR0 = TAR + 50000;
                 break;
         }
 
         CH2 = True;
     }
 
-    __bic_SR_register(LPM0_bits);
+    __bic_SR_register_on_exit(LPM0_bits);
 }
