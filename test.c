@@ -8,6 +8,10 @@
 #define TASK_CLASS1 1
 #define TASK_CLASS2 2
 
+#define CLASS2_DELAY 5000
+#define CLASS1_DELAY 10000
+#define CLASS0_DELAY 40000
+
 #define True 1
 #define False 0
 
@@ -15,6 +19,10 @@ unsigned int task1_class;
 unsigned int task2_class;
 
 volatile unsigned int CH2;
+
+void save_context(void) {
+
+}
 
 void atomic_task1(unsigned int BIT) {
 
@@ -120,6 +128,9 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     if (CH2) {
         switch (task2_class) {
             case TASK_CLASS1:
+                TA0CCR0 = TAR + 60000;
+                break;
+            case TASK_CLASS2:
                 TA0CCR0 = TAR + 60000;
                 break;
         }
