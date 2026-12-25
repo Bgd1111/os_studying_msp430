@@ -128,10 +128,13 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     if (CH2) {
         switch (task2_class) {
             case TASK_CLASS1:
-                TA0CCR0 = TAR + 60000;
+                TA0CCR0 = TAR + CLASS1_DELAY;
                 break;
             case TASK_CLASS2:
-                TA0CCR0 = TAR + 60000;
+                TA0CCR0 = TAR + CLASS2_DELAY;
+                break;
+            case TASK_CLASS0:
+                TA0CCR0 = TAR + CLASS0_DELAY;
                 break;
         }
 
@@ -139,8 +142,14 @@ void __attribute__((interrupt(TIMER0_A0_VECTOR))) isr1(void) {
     }
     else {
         switch (task1_class) {
+            case TASK_CLASS1:
+                TA0CCR0 = TAR + CLASS1_DELAY;
+                break;
             case TASK_CLASS2:
-                TA0CCR0 = TAR + 50000;
+                TA0CCR0 = TAR + CLASS2_DELAY;
+                break;
+            case TASK_CLASS0:
+                TA0CCR0 = TAR + CLASS0_DELAY;
                 break;
         }
 
