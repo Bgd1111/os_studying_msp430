@@ -27,6 +27,7 @@ void atomic_task1(unsigned int BIT) {
 
 void atomic_task2(unsigned int BIT, unsigned int B) {
 
+    P1DIR |= B;
     P1OUT &= ~BIT;
     P1DIR &= ~BIT;
     P1REN |= BIT;
